@@ -14,6 +14,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
 
 [tool.pixi.workspace]
@@ -29,13 +30,13 @@ platforms = [
 deepdiff = "*"
 ipykernel = "*"
 pygraphviz = "*"
-prek = "*"
+prek = ">=0.5.9"
 # soep-preparation takes scikit-learn from conda-forge, not its pypi metadata.
 scikit-learn = ">=1.9.0,<2"
 [tool.pixi.pypi-dependencies]
 # jax-datetime = { git = "https://github.com/google/jax-datetime.git" }
-jaxtyping = "*"
-dags = ">=0.7.0"
+jaxtyping = ">=0.3.11"
+dags = ">=0.8.0"
 ttsim-backend = { path = "ttsim", editable = true }
 mettsim = { path = "ttsim/src_mettsim", editable = true }
 gettsim = { path = "gettsim", editable = true }
@@ -126,7 +127,7 @@ skip = "*.lock,*.svg,*.bib,*.ipynb"
 
 [tool.pyproject-fmt]
 column_width = 88
-max_supported_python = "3.14"
+max_supported_python = "3.15"
 table_format = "long"
 expand_tables = [
   "tool.pixi.dependencies",
@@ -175,7 +176,7 @@ rules.undefined-reveal = "error"
 rules.unknown-rule-in-ignore-comment = "error"
 rules.unresolved-global = "error"
 rules.unsupported-base = "error"
-rules.unused-awaitable = "error"
+rules.unused-coroutine = "error"
 rules.unused-ignore-comment = "error"
 rules.useless-overload-body = "error"
 [[tool.ty.overrides]]
