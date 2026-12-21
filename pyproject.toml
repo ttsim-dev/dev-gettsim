@@ -36,7 +36,7 @@ scikit-learn = ">=1.9.0,<2"
 [tool.pixi.pypi-dependencies]
 # jax-datetime = { git = "https://github.com/google/jax-datetime.git" }
 jaxtyping = ">=0.3.11"
-dags = ">=0.7.0"
+dags = ">=0.8.0"
 ttsim-backend = { path = "ttsim", editable = true }
 mettsim = { path = "ttsim/src_mettsim", editable = true }
 gettsim = { path = "gettsim", editable = true }

@@ -57,5 +57,5 @@ htmlcov/
 src/*/_version.py
 
 # Local clones of other repositories (not workspace members)
-dags\/
-workshop-2026\/
+dags/
+workshop-2026/
