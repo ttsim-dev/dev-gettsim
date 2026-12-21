@@ -16,6 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 EXIT_NO_TESTS_COLLECTED = 5
+# The other projects have no `--backend` option, and pytest refuses unknown options.
+PROJECTS_WITH_BACKEND = ("gettsim", "ttsim")
 
 
 def main(args: list[str]) -> int:
@@ -24,12 +26,26 @@ def main(args: list[str]) -> int:
     if not paths_by_project:
         paths_by_project = _group_by_project(paths=_configured_testpaths())
     statuses = {
-        project: subprocess.call([sys.executable, "-m", "pytest", *paths, *options])  # noqa: S603
+        project: subprocess.call(  # noqa: S603
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                *paths,
+                *_options_for(project=project, options=options),
+            ]
+        )
         for project, paths in paths_by_project.items()
     }
     for project, status in statuses.items():
         sys.stdout.write(f"{project}: pytest exited with {status}\n")
     return _combine_statuses(statuses=list(statuses.values()))
+
+
+def _options_for(*, project: str, options: list[str]) -> list[str]:
+    if project in PROJECTS_WITH_BACKEND:
+        return options
+    return [option for option in options if not option.startswith("--backend=")]
 
 
 def _split_args(args: list[str]) -> tuple[list[str], dict[str, list[str]]]:
